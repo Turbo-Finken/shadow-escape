@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHADOW ESCAPE | Official Site</title>
+    <!-- Einbindung einer gruseligen Schriftart -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --blood-red: #ff0000;
+            --pure-black: #050505;
+            --glow: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+
+        /* MAUSZEIGER: Hier wird dein Bild geladen */
+        html, body, a, button {
+            cursor: url('kralle.png'), auto !important;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--pure-black);
+            color: #eee;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Flacker-Effekt für die ganze Seite */
+        @keyframes global-flicker {
+            0% { opacity: 0.98; }
+            5% { opacity: 0.95; }
+            10% { opacity: 0.99; }
+            100% { opacity: 1; }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 30%, black 150%);
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, transparent, var(--pure-black)), 
+                        url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Nosifer', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--blood-red);
+            text-shadow: var(--glow);
+            margin: 0;
+            animation: global-flicker 0.1s infinite;
+        }
+
+        /* SCROLL-ANIMATION KLASSEN */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .content-card {
+            background: rgba(10, 10, 10, 0.9);
+            border-left: 5px solid var(--blood-red);
+            padding: 50px;
+            margin-bottom: 100px;
+            box-shadow: 0 0 40px rgba(0,0,0,1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .screenshot-box {
+            width: 100%;
+            height: 250px;
+            background: #111;
+            border: 2px dashed #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screenshot-box:hover {
+            border-color: var(--blood-red);
+            color: var(--blood-red);
+            box-shadow: var(--glow);
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .download-btn {
+            font-family: 'Creepster', cursive;
+            display: inline-block;
+            padding: 30px 80px;
+            font-size: 2.5rem;
+            color: white;
+            text-decoration: none;
+            border: 3px solid var(--blood-red);
+            background: transparent;
+            transition: 0.5s;
+            position: relative;
+        }
+
+        .download-btn:hover {
+            background: var(--blood-red);
+            box-shadow: 0 0 50px var(--blood-red);
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .controls-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .controls-table td {
+            padding: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        .key {
+            color: var(--blood-red);
+            font-weight: bold;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>SHADOW ESCAPE</h1>
+        <p style="letter-spacing: 5px;">LAUF, SOLANGE DU NOCH KANNST</p>
+    </section>
+
+    <div class="container">
+        <!-- Story Sektion -->
+        <div class="content-card reveal">
+            <h2 style="font-family: 'Creepster', cursive; font-size: 2.5rem; color: var(--blood-red);">DAS GRAUEN ERWACHT</h2>
+            <div class="grid">
+                <p>
+                    Du bist nicht allein. In den Tiefen dieses verlassenen Komplexes lauert etwas, das seit Jahrzehnten keinen Hunger mehr gestillt hat. 
+                    Deine einzige Waffe? Dein Verstand. Deine einzige Hoffnung? Die Flucht. 
+                    Jeder Schatten könnte dein Ende sein.
+                </p>
+                <div class="screenshot-box">Hier Screenshot 1 einfügen</div>
+            </div>
+        </div>
+
+        <!-- Quests Sektion -->
+        <div class="content-card reveal">
+            <h2 style="font-family: 'Creepster', cursive; font-size: 2.5rem; color: var(--blood-red);">DEINE MISSIONEN</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li>🔴 <span class="key">QUEST 1:</span> Finde die 3 Sicherungen im Ost-Flügel.</li>
+                <li>🔴 <span class="key">QUEST 2:</span> Aktiviere das Terminal, ohne entdeckt zu werden.</li>
+                <li>🔴 <span class="key">QUEST 3:</span> Überlebe die "Jagd-Phase" für 60 Sekunden.</li>
+            </ul>
+        </div>
+
+        <!-- Steuerung Sektion -->
+        <div class="content-card reveal">
+            <h2 style="font-family: 'Creepster', cursive; font-size: 2.5rem; color: var(--blood-red);">STEUERUNG</h2>
+            <table class="controls-table">
+                <tr><td><span class="key">W/A/S/D</span></td><td>Bewegen</td></tr>
+                <tr><td><span class="key">SHIFT</span></td><td>Rennen (verbraucht Ausdauer)</td></tr>
+                <tr><td><span class="key">E</span></td><td>Interagieren / Quests</td></tr>
+                <tr><td><span class="key">F</span></td><td>Taschenlampe (Batterie beachten!)</td></tr>
+            </table>
+        </div>
+
+        <!-- Download Sektion -->
+        <div class="download-section reveal">
+            <p>HAST DU GENUG MUT?</p>
+            <a href="dein-spiel.zip" download class="download-btn">
+                JETZT INSTALLIEREN
+            </a>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #444;">DATEI: shadow_escape_v1.zip | PYTHON 3.10+ ERFORDERLICH</p>
+        </div>
+    </div>
+
+    <!-- Script für die Scroll-Animationen -->
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Einmal aufrufen beim Laden
+        reveal();
+    </script>
+
+</body>
+</html>
